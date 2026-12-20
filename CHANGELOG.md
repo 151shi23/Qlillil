@@ -1,5 +1,12 @@
 # 变更记录
 
+## 0.8.1 (2026-12-20)
+
+修复 0.8.0 的闪退问题：
+
+- 将 Compose 从 1.11.1 降到 1.9.4、material3 降到 1.3.1、activity-compose 降到 1.9.3，与 Backdrop 1.0.6 的真机验证组合一致；0.8.0 的 Compose 1.11 与 Backdrop 1.0.6 内部绘制 API 不兼容，会在绘制阶段崩溃。
+- 液态玻璃效果本身不变，仍严格遵循 android-liquid-glass 规则。
+
 ## 0.8.0 (2026-12-20)
 
 - 全液态玻璃改版：使用 `io.github.kyant0:backdrop:1.0.6` + `shapes:1.2.0`，遵循 `android-liquid-glass` 规则实现折射玻璃。
