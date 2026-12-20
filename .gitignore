@@ -1,0 +1,33 @@
+# Gradle / Kotlin 缓存
+.gradle/
+.kotlin/
+build/
+**/build/
+!gradle/wrapper/
+
+# 本地环境配置（含 SDK 路径）
+local.properties
+
+# 构建日志
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 安卓签名与临时产物
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 探针原始输出（含本地测试数据，不入库）
+bili_reverse/probe/
+bili_reverse/raw/
