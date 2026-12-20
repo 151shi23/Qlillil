@@ -319,7 +319,7 @@ fun SettingsScreen(api: BiliApi, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("版本", color = TextMain, fontSize = 15.sp, modifier = Modifier.weight(1f))
-                Text("Qlillil 轻量版 0.7.1", color = TextHint, fontSize = 13.sp)
+                Text("Qlillil 轻量版 0.7.2", color = TextHint, fontSize = 13.sp)
             }
         }
     }

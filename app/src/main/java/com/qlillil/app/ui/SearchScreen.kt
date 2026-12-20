@@ -1,11 +1,15 @@
 package com.qlillil.app.ui
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -41,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -52,8 +57,39 @@ import com.qlillil.app.UserItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 
 private const val SEARCH_COOLDOWN_MS = 500L
+private const val SEARCH_HISTORY_MAX = 8
+
+/** 内置热门关键词：无网络依赖，点击即搜。 */
+private val HOT_KEYWORDS = listOf("原神", "搞笑", "音乐", "游戏", "美食", "科技", "生活", "动画", "教程", "旅行")
+
+private fun loadSearchHistory(context: Context): List<String> {
+    val raw = context.getSharedPreferences("qlillil_search", Context.MODE_PRIVATE)
+        .getString("history", "").orEmpty()
+    if (raw.isEmpty()) return emptyList()
+    return runCatching {
+        val arr = JSONArray(raw)
+        (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotEmpty() }
+    }.getOrDefault(emptyList())
+}
+
+private fun saveSearchKeyword(context: Context, kw: String): List<String> {
+    val current = loadSearchHistory(context).toMutableList()
+    current.remove(kw)
+    current.add(0, kw)
+    val out = current.take(SEARCH_HISTORY_MAX)
+    context.getSharedPreferences("qlillil_search", Context.MODE_PRIVATE).edit()
+        .putString("history", JSONArray(out).toString()).apply()
+    return out
+}
+
+private fun clearSearchHistory(context: Context): List<String> {
+    context.getSharedPreferences("qlillil_search", Context.MODE_PRIVATE).edit()
+        .remove("history").apply()
+    return emptyList()
+}
 
 /**
  * 搜索页：视频 / 用户（创作者）两个分类，手动提交 + 手动「加载更多」分页，
@@ -67,6 +103,8 @@ fun SearchScreen(
     onOpenUser: (Long, String) -> Unit
 ) {
     SystemBarStyle(light = true)
+    val context = LocalContext.current
+    var history by remember { mutableStateOf(loadSearchHistory(context)) }
     var query by remember { mutableStateOf("") }
     var tab by remember { mutableIntStateOf(0) } // 0 = 视频，1 = 用户 / 创作者
     val videos = remember { mutableStateListOf<FeedItem>() }
@@ -102,6 +140,7 @@ fun SearchScreen(
                 end = false
                 searched = true
                 searchedKw = kw
+                history = saveSearchKeyword(context, kw)
             }
             try {
                 if (forTab == 0) {
@@ -178,6 +217,17 @@ fun SearchScreen(
         }
         HorizontalDivider(color = DividerGray, thickness = 0.5.dp)
 
+        if (!searched) {
+            KeywordSection(
+                history = history,
+                onPick = { kw ->
+                    query = kw
+                    doSearch(reset = true, forTab = tab, kw = kw, force = true)
+                },
+                onClearHistory = { history = clearSearchHistory(context) }
+            )
+        }
+
         when {
             loading && currentEmpty -> LoadingBox(Modifier.fillMaxSize())
             error != null && currentEmpty -> ErrorBox(
@@ -186,7 +236,7 @@ fun SearchScreen(
                 modifier = Modifier.fillMaxSize()
             )
             !searched -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("输入关键词，搜索视频或创作者", color = TextHint, fontSize = 13.sp)
+                Text("点击上方关键词，或输入关键词搜索", color = TextHint, fontSize = 13.sp)
             }
             tab == 0 && videos.isEmpty() && !loading -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("没有找到相关视频", color = TextHint, fontSize = 13.sp)
@@ -237,6 +287,61 @@ private fun SearchTab(label: String, selected: Boolean, modifier: Modifier = Mod
                 .background(if (selected) BiliPink else Color.Transparent)
         )
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KeywordSection(
+    history: List<String>,
+    onPick: (String) -> Unit,
+    onClearHistory: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+    ) {
+        if (history.isNotEmpty()) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("搜索历史", color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = onClearHistory) {
+                    Text("清空", color = TextHint, fontSize = 12.sp)
+                }
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                history.forEach { kw -> KeywordChip(text = kw, onClick = { onPick(kw) }) }
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+        Text("热门关键词", color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            HOT_KEYWORDS.forEach { kw -> KeywordChip(text = kw, onClick = { onPick(kw) }) }
+        }
+    }
+}
+
+@Composable
+private fun KeywordChip(text: String, onClick: () -> Unit) {
+    Text(
+        text = text,
+        color = TextSub,
+        fontSize = 12.sp,
+        maxLines = 1,
+        modifier = Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFFF6F7F8))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    )
 }
 
 @Composable
