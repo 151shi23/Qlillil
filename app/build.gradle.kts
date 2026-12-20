@@ -12,8 +12,8 @@ android {
         applicationId = "com.qlillil.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.8.1"
+        versionCode = 12
+        versionName = "0.8.2"
     }
 
     buildTypes {
@@ -46,17 +46,17 @@ kotlin {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.16.0")
-    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     // Compose（不引 BOM，显式锁定与本地缓存一致的版本）
-    implementation("androidx.compose.ui:ui:1.9.4")
-    implementation("androidx.compose.ui:ui-graphics:1.9.4")
-    implementation("androidx.compose.foundation:foundation:1.9.4")
-    implementation("androidx.compose.runtime:runtime:1.9.4")
-    implementation("androidx.compose.material3:material3:1.3.1")
-    implementation("androidx.compose.material:material-icons-extended:1.7.6")
+    implementation("androidx.compose.ui:ui:1.11.1")
+    implementation("androidx.compose.ui:ui-graphics:1.11.1")
+    implementation("androidx.compose.foundation:foundation:1.11.1")
+    implementation("androidx.compose.runtime:runtime:1.11.1")
+    implementation("androidx.compose.material3:material3:1.4.0")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
     // 网络与媒体
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
@@ -65,10 +65,6 @@ dependencies {
 
     // 扫码登录二维码
     implementation("com.google.zxing:core:3.5.3")
-
-    // 液态玻璃（backdrop 1.0.6 要求 compileSdk 36）
-    implementation("io.github.kyant0:backdrop:1.0.6")
-    implementation("io.github.kyant0:shapes:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
 }

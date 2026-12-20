@@ -431,7 +431,6 @@ private fun CreatorHeader(
                     .height(40.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(btnBg)
-                    .glassChip(true, RoundedCornerShape(20.dp))
                     .border(1.dp, if (followed) Color(0x55FFFFFF) else Color.Transparent, RoundedCornerShape(20.dp))
                     .clickable(enabled = !followBusy, onClick = onToggleFollow),
                 horizontalArrangement = Arrangement.Center,

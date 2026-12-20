@@ -55,7 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -163,19 +162,30 @@ fun DynamicScreen(
         if (nearEnd && items.isNotEmpty()) load(false)
     }
 
-    val backdrop = rememberGlassBackdrop()
-    Box(modifier = Modifier.fillMaxSize().background(BgGray)) {
-        Column(
+    Column(modifier = Modifier.fillMaxSize().background(BgGray)) {
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .glassSource(backdrop)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color(0xFFFBE4EC), Color(0xFFF4F5F8), BgGray)
-                    )
-                )
+                .fillMaxWidth()
+                .background(Color.White)
+                .statusBarsPadding()
+                .padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-        Spacer(modifier = Modifier.statusBarsPadding().padding(vertical = 4.dp).height(48.dp))
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回", tint = TextMain)
+            }
+            Text("动态", color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.weight(1f))
+            if (api.isLoggedIn) {
+                IconButton(onClick = { refresh(false) }, enabled = !refreshing && !loading) {
+                    Icon(
+                        Icons.Rounded.Refresh,
+                        contentDescription = "刷新",
+                        tint = if (refreshing || loading) TextHint else TextMain
+                    )
+                }
+            }
+        }
 
         if (!api.isLoggedIn) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -289,33 +299,6 @@ fun DynamicScreen(
                 }
             }
         }
-        }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-                .height(48.dp)
-                .glassSurface(backdrop, RoundedCornerShape(24.dp), bar = true)
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回", tint = TextMain)
-            }
-            Text("动态", color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.weight(1f))
-            if (api.isLoggedIn) {
-                IconButton(onClick = { refresh(false) }, enabled = !refreshing && !loading) {
-                    Icon(
-                        Icons.Rounded.Refresh,
-                        contentDescription = "刷新",
-                        tint = if (refreshing || loading) TextHint else TextMain
-                    )
-                }
-            }
         }
     }
 }

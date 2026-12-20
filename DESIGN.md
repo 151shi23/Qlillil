@@ -286,19 +286,6 @@
 | 状态栏 | 播放页 / 创作者主页白色图标，其余深色图标 |
 | 边缘 | 全屏 edge-to-edge，顶部 `statusBarsPadding`，底部 `navigationBarsPadding` |
 
-### 7.1 液态玻璃
-
-按 `android-liquid-glass` 规则，用 Backdrop 1.0.6 实现，统一封装在 `ui/Glass.kt`：
-
-| 规则 | 实现 |
-|---|---|
-| source / surface 互为兄弟 | 页面根 `Box` 内，内容层标记 `glassSource(backdrop)`，玻璃顶栏作为兄弟浮层 `glassSurface(backdrop, …)` |
-| effect 顺序 | 先 `blur` 后 `lens`；大面积 chrome 用 `blur 26 / lens 34`，小控件用 `blur 10 / lens 18` |
-| 高光 | 胶囊与圆条统一 `Highlight(width = 1–1.2.dp)`，避免圆形控件方向性高光消失 |
-| 不叠玻璃 | 玻璃内部元素（胶囊、圆形按钮、关注按钮）用渐变 + 渐变描边的“材质片”，不二次采样 |
-| 对比度 | 内容层顶部铺粉紫渐变，保证玻璃背后有明暗变化，避免“塑料感” |
-| 降级 | `Build.VERSION.SDK_INT < 33` 时跳过 `drawBackdrop`，统一降级为半透明表面 |
-
 ## 8. 已知限制
 
 - 仅 MP4 渐进流，不支持 DASH / 1080P+ / 4K。
