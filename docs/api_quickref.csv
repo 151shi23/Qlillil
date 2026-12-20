@@ -1,0 +1,130 @@
+﻿模块,小节,能力,方法,端点,鉴权,错误码,来源文档
+6.1.2,端点表,视频详情,GET,https://api.bilibili.com/x/web-interface/view,匿名可（受限视频需登录）,-400、-403、-404、62002 不可见、62004 审核中、62012 仅 UP 可见,docs/video/info.md
+6.1.2,端点表,视频详情（WBI 版）,GET,https://api.bilibili.com/x/web-interface/wbi/view,WBI（当前不强制 [实测]）,同上,docs/video/info.md
+6.1.2,端点表,视频详情（聚合）,GET,https://api.bilibili.com/x/web-interface/view/detail,Cookie（wbi 版需 WBI）,同上,docs/video/info.md
+6.1.2,端点表,分P列表,GET,https://api.bilibili.com/x/player/pagelist,匿名,-400、-404,docs/video/info.md
+6.1.2,端点表,视频简介,GET,https://api.bilibili.com/x/web-interface/archive/desc,匿名,—,docs/video/info.md
+6.1.2,端点表,视频 TAG,GET,https://api.bilibili.com/x/web-interface/view/detail/tag,Cookie,-400,docs/video/tags.md
+6.1.2,端点表,相关推荐,GET,https://api.bilibili.com/x/web-interface/archive/related,匿名,-400,docs/video/recommend.md
+6.1.2,端点表,分区排行,GET,https://api.bilibili.com/x/web-interface/ranking/v2,匿名,-400,docs/video_ranking/ranking.md
+6.1.2,端点表,热门,GET,https://api.bilibili.com/x/web-interface/popular,匿名（带 Cookie 个性化）,-400,docs/video_ranking/popular.md
+6.1.2,端点表,首页推荐,GET,https://api.bilibili.com/x/web-interface/wbi/index/top/feed/rcmd,WBI + Cookie,-400,docs/video/recommend.md
+6.1.2,端点表,视频快照,GET,https://api.bilibili.com/x/player/videoshot,匿名,40001、40003,docs/video/snapshot.md
+6.1.2,端点表,在线人数,GET,https://api.bilibili.com/x/player/online/total,匿名,-400、-404,docs/video/online.md
+6.1.2,端点表,高能进度条,GET,https://bvc.bilivideo.com/pbp/data,匿名,—,docs/video/pbp.md
+6.1.2,端点表,合集/系列,GET,x/polymer/web-space/seasons_archives_list 等,部分需 Referer,—,docs/video/collection.md
+6.2.1,端点表,UGC 取流（现用）,GET,https://api.bilibili.com/x/player/wbi/playurl,Cookie + WBI（[实测] 不带 WBI 也返回 0，但建议签）,,docs/video/videostream_url.md
+6.2.1,端点表,UGC 取流（旧）,GET,https://api.bilibili.com/x/player/playurl,Cookie（文档标旧链接）,,同上
+6.2.1,端点表,番剧/影视取流,GET,https://api.bilibili.com/pgc/player/web/playurl,Cookie；Referer 必须为 https://www.bilibili.com,,docs/bangumi/videostream_url.md
+6.2.1,端点表,课程取流,GET,https://api.bilibili.com/pugv/player/web/playurl,Cookie,,docs/cheese/
+6.3.1,端点表,实时弹幕段（Web）,GET,https://api.bilibili.com/x/v2/dm/web/seg.so,半匿名（无 SESSDATA 可能只返回部分）,,docs/danmaku/danmaku_proto.md
+6.3.1,端点表,实时弹幕段（WBI）,GET,https://api.bilibili.com/x/v2/dm/wbi/web/seg.so,WBI,,同上
+6.3.1,端点表,实时弹幕段（APP）,GET,https://api.bilibili.com/x/v2/dm/list/seg.so,文档未细述,,同上
+6.3.1,端点表,实时弹幕 XML,GET,https://api.bilibili.com/x/v1/dm/list.so?oid={cid} 或 https://comment.bilibili.com/{cid}.xml,匿名,,docs/danmaku/danmaku_xml.md
+6.3.1,端点表,弹幕元数据,GET,https://api.bilibili.com/x/v2/dm/web/view,Cookie（SESSDATA）,,docs/danmaku/danmaku_view_proto.md
+6.3.1,端点表,历史日期索引,GET,https://api.bilibili.com/x/v2/dm/history/index,Cookie,,docs/danmaku/history.md
+6.3.1,端点表,历史弹幕,GET,https://api.bilibili.com/x/v2/dm/web/history/seg.so,Cookie,,同上
+6.3.1,端点表,发送弹幕,POST,https://api.bilibili.com/x/v2/dm/post,Cookie + CSRF + WBI,,docs/danmaku/action.md
+6.3.1,端点表,弹幕配置读取/修改,POST,https://api.bilibili.com/x/v2/dm/web/config,Cookie + CSRF,,docs/danmaku/config.md
+6.3.1,端点表,智能防挡蒙版,GET,x/player/v2 的 data.dm_mask.mask_url,匿名,,docs/danmaku/webmask.md
+6.3.1,端点表,弹幕快照,GET,https://api.bilibili.com/x/v2/dm/ajax?aid={aid},匿名,,docs/danmaku/snapshot.md
+6.3.1,端点表,弹幕点赞,POST,https://api.bilibili.com/x/v2/dm/thumbup/add,Cookie + CSRF,,docs/danmaku/thumbup.md
+6.3.1,端点表,弹幕撤回,POST,https://api.bilibili.com/x/dm/recall,Cookie + CSRF,,docs/danmaku/action.md
+6.4.1,端点表,评论列表（pn 翻页，旧但可用）,GET,https://api.bilibili.com/x/v2/reply,Cookie 或 access_key,-400、-404、12002 评论区关闭、12009 type 不合法,
+6.4.1,端点表,评论列表（懒加载，现用）,GET,https://api.bilibili.com/x/v2/reply/wbi/main,WBI（缺签名 -403 [实测]）,同上；签名错误 -403,
+6.4.1,端点表,楼中楼（指定根评论的回复）,GET,https://api.bilibili.com/x/v2/reply/reply,Cookie 或 access_key,-400、-404、12002、12009,
+6.4.1,端点表,对话树（按对话链）,GET,https://api.bilibili.com/x/v2/reply/dialog/cursor,Cookie 或 access_key,同上,
+6.4.1,端点表,热评,GET,https://api.bilibili.com/x/v2/reply/hot,Cookie 或 access_key,同上,
+6.4.1,端点表,评论数,GET,https://api.bilibili.com/x/v2/reply/count,文档未标,-400、-404、12009,
+6.4.1,端点表,评论详情,GET,https://api.bilibili.com/x/v2/reply/info,已弃用,-400、-404,
+6.4.1,端点表,发表评论,POST(form),https://api.bilibili.com/x/v2/reply/add,Cookie + CSRF,-101、-102、-111、-400、-509、12001、12002、12003、12006、12009、12015、12016、12025、12035、12045、12051、12052,
+6.4.1,端点表,评论点赞,POST(form),https://api.bilibili.com/x/v2/reply/action,Cookie + CSRF,-101、-102、-111、-400、-509、12002、12004、12006、12009、12011,
+6.4.1,端点表,评论点踩,POST(form),https://api.bilibili.com/x/v2/reply/hate,Cookie + CSRF,同上,
+6.4.1,端点表,删除评论,POST(form),https://api.bilibili.com/x/v2/reply/del,Cookie + CSRF,-101、-111、-403、-404、-509、12022,
+6.4.1,端点表,置顶评论,POST(form),https://api.bilibili.com/x/v2/reply/top,Cookie + CSRF,-403、-509、12029、12030,
+6.4.1,端点表,举报评论,POST(form),https://api.bilibili.com/x/v2/reply/report,Cookie + CSRF,-509、12008、12019、12077,
+6.4.1,端点表,我的表情面板,GET,https://api.bilibili.com/x/emote/user/panel/web,Cookie,-400,
+6.4.1,端点表,表情包明细,GET,https://api.bilibili.com/x/emote/package,匿名,-400,
+6.4.1,端点表,所有表情包,GET,https://api.bilibili.com/x/emote/setting/panel,Cookie,-101、-400,
+6.4.1,端点表,添加/移除表情包,POST(form),x/emote/package/add、.../remove,Cookie + CSRF,-101、-111、-403,
+6.4.1,端点表,@ 用户搜索,GET,https://api.bilibili.com/x/polymer/web-dynamic/v1/mention/search,Cookie,-101,
+6.5.1,端点表,点赞视频（Web）,POST(form),https://api.bilibili.com/x/web-interface/archive/like,Cookie + CSRF；buvid3 必须存在且正常,-101、-111、-400、-403 账号异常、10003、65004 取消失败、65006 重复点赞,
+6.5.1,端点表,点赞视频（APP）,POST(form),https://app.bilibili.com/x/v2/view/like,access_key,-101、-400、-403、10003,
+6.5.1,端点表,是否点赞,GET,https://api.bilibili.com/x/web-interface/archive/has/like,Cookie 或 access_key,-101、-400,
+6.5.1,端点表,点踩视频（仅 APP）,POST(form),https://app.biliapi.net/x/v2/view/dislike,access_key,65005、65007,
+6.5.1,端点表,投币（Web）,POST(form),https://api.bilibili.com/x/web-interface/coin/add,Cookie + CSRF；buvid3 必须正常,-101、-102、-104、-111、-403、10003、34002 不能给自己投、34003 非法数量、34004 间隔太短、34005 超上限,
+6.5.1,端点表,投币（APP）,POST(form),https://app.bilibili.com/x/v2/view/coin/add,access_key,同上（无 CSRF 相关）,
+6.5.1,端点表,是否投币,GET,https://api.bilibili.com/x/web-interface/archive/coins,Cookie 或 access_key,-101、-400,
+6.5.1,端点表,收藏（Web）,POST(form),https://api.bilibili.com/x/v3/fav/resource/deal,Cookie + CSRF；Referer 需 .bilibili.com,-101、-111、-400、2001000,
+6.5.1,端点表,收藏（双端）,POST(form),https://api.bilibili.com/medialist/gateway/coll/resource/deal,Cookie + CSRF 或 access_key；Referer .bilibili.com,-101、-111、-400、-403、10003、11010、11201、11202、11203、72010017,
+6.5.1,端点表,是否收藏,GET,https://api.bilibili.com/x/v2/fav/video/favoured,Cookie 或 access_key,-101、-400,
+6.5.1,端点表,一键三连（Web）,POST(form),https://api.bilibili.com/x/web-interface/archive/like/triple,Cookie + CSRF；buvid3 必须正常,-101、-111、-400、-403、10003,
+6.5.1,端点表,一键三连（APP）,POST(form),https://app.bilibili.com/x/v2/view/like/triple,access_key,-101、-400、10003,
+6.5.1,端点表,分享（Web）,POST(form),https://api.bilibili.com/x/web-interface/share/add,Cookie（buvid3）；csrf 标不必要但错误码含 -111,-101、-111、-400、403 账号异常、71000 重复分享,
+6.5.1,端点表,关注/取关/拉黑/踢粉,POST(form),https://api.bilibili.com/x/relation/modify,Cookie + CSRF 或 access_key,-101、-102、-111、-400、22001、22002、22003、22008、22009、22013、22014、22120、40061,
+6.5.1,端点表,批量关注/拉黑,POST(form),https://api.bilibili.com/x/relation/batch/modify,同上,同上,
+6.5.1,端点表,收藏夹新建/修改/删除,POST(form),x/v3/fav/folder/add|edit|del,Cookie + CSRF,-102,
+6.5.1,端点表,收藏夹批量复制/移动/删除/清失效,POST(form),x/v3/fav/resource/copy|move|batch-del|clean,Cookie + CSRF,-101、-111、-400、11010,
+6.6.1,端点表,导航栏登录信息,GET,https://api.bilibili.com/x/web-interface/nav,Cookie,-101,
+6.6.1,端点表,我的空间信息,GET,https://api.bilibili.com/x/space/myinfo,Cookie,-101,
+6.6.1,端点表,他人/自己空间信息,GET,https://api.bilibili.com/x/space/wbi/acc/info,WBI + Cookie（文档：含 SESSDATA 与空值总项数 ≥ 3）+ dm_img_* [实测],-400、-403、-404、-352,
+6.6.1,端点表,用户名片,GET,https://api.bilibili.com/x/web-interface/card,匿名（following 需 Cookie）,-400,
+6.6.1,端点表,关系状态数,GET,https://api.bilibili.com/x/relation/stat,匿名,-400,
+6.6.1,端点表,UP 主状态数,GET,https://api.bilibili.com/x/space/upstat,需登录（否则不返回数据）,-400,
+6.6.1,端点表,查询关系（仅关注）,GET,https://api.bilibili.com/x/relation,Cookie,-101、-400,
+6.6.1,端点表,查询关系（双向）,GET,https://api.bilibili.com/x/space/wbi/acc/relation（WBI）或 https://api.bilibili.com/x/web-interface/relation,Cookie,-101、-400,
+6.6.1,端点表,批量关系,GET,https://api.bilibili.com/x/relation/relations,Cookie,-101、-400,
+6.6.1,端点表,粉丝列表（新，推荐）,GET,https://api.bilibili.com/x/relation/fans,Cookie；Referer bilibili.com 子域；UA 不含 python,-101、-352、-400、22118 隐私,
+6.6.1,端点表,粉丝列表（旧）,GET,https://api.bilibili.com/x/relation/followers,Cookie 或 access_key,-101、-352、-400、22118,
+6.6.1,端点表,关注列表,GET,https://api.bilibili.com/x/relation/followings,Cookie 或 access_key,-101、-352、-400、22115 隐私,
+6.6.1,端点表,共同关注,GET,https://api.bilibili.com/x/relation/same/followings,Cookie,-101、-400,
+6.6.1,端点表,互相关注,GET,https://api.bilibili.com/x/relation/friends,Cookie,-101、-400,
+6.6.1,端点表,黑名单,GET,https://api.bilibili.com/x/relation/blacks,Cookie,-101、-400,
+6.6.1,端点表,关注/取关/拉黑,POST(form),https://api.bilibili.com/x/relation/modify,Cookie + CSRF,-101、-102、-111、-400、22001、22002、22003、22008、22009、22013、22014、22120、40061,
+6.6.1,端点表,关注分组列表,GET,https://api.bilibili.com/x/relation/tags,Cookie,-101,
+6.6.1,端点表,分组明细,GET,https://api.bilibili.com/x/relation/tag,Cookie,-101、-400、22104,
+6.6.1,端点表,特别关注列表,GET,https://api.bilibili.com/x/relation/tag/special,Cookie,-101,
+6.6.1,端点表,创建/重命名/删除分组,POST(form),x/relation/tag/create|update|del,Cookie + CSRF,-111、22101、22102、22103、22104、22106,
+6.6.1,端点表,分组加人/复制/移动,POST(form),x/relation/tags/addUsers|copyUsers|moveUsers,Cookie + CSRF,-111、22104、22105（未关注）,
+6.6.1,端点表,空间投稿列表,GET,https://api.bilibili.com/x/space/wbi/arc/search,WBI + dm_img_* + bili_ticket + b_lsid [实测],-400、-412、-352、-799,
+6.6.1,端点表,置顶视频查询/设置/取消,GET/POST,x/space/top/arc、.../set、.../cancel,写操作 Cookie + CSRF,53014、53015、53016、53017,
+6.6.1,端点表,代表作查询/添加/删除,GET/POST,x/space/masterpiece、.../add、.../cancel,写操作 Cookie + CSRF,53014、53015、53017、53019、53020、53021,
+6.6.1,端点表,空间公告/个人 TAG/隐私设置,GET/POST,x/space/notice、x/space/acc/tags、space.bilibili.com/ajax/settings/*,写操作 Cookie + CSRF,见原文,
+6.6.1,端点表,最近投币/点赞视频,GET,x/space/coin/video、x/space/like/video,Cookie,53013 隐私,
+6.7.1,端点表,综合搜索,GET,https://api.bilibili.com/x/web-interface/wbi/search/all/v2（旧路径无 wbi/）,WBI + Cookie 含 buvid3,-400、-412,
+6.7.1,端点表,分类搜索,GET,https://api.bilibili.com/x/web-interface/wbi/search/type（旧路径 [实测] 仍可用）,WBI + buvid3 + Referer .bilibili.com + UA 正常,-400、-412、-1200,
+6.7.1,端点表,默认搜索词,GET,https://api.bilibili.com/x/web-interface/wbi/search/default,WBI,0,
+6.7.1,端点表,热搜,GET,https://api.bilibili.com/x/web-interface/wbi/search/square?limit=&platform=web 或 https://s.search.bilibili.com/main/hotword,文档未强制 WBI,-400,
+6.7.1,端点表,搜索建议,GET,https://s.search.bilibili.com/main/suggest,匿名,—,
+6.7.1,端点表,首页推荐,GET,https://api.bilibili.com/x/web-interface/wbi/index/top/feed/rcmd,WBI + Cookie,-400,
+6.7.1,端点表,热门,GET,https://api.bilibili.com/x/web-interface/popular,匿名,-400,
+6.7.1,端点表,排行,GET,https://api.bilibili.com/x/web-interface/ranking/v2,匿名,-400,
+6.7.1,端点表,每周必看,GET,x/web-interface/popular/series/list、.../one?number=,匿名,-352、-404,
+6.7.1,端点表,入站必刷,GET,x/web-interface/popular/precious,匿名,-400,
+6.7.1,端点表,分区最新,GET,x/web-interface/dynamic/region,匿名,-400,
+6.7.1,端点表,相关推荐,GET,x/web-interface/archive/related,匿名,-400,
+6.7.1,端点表,视频 TAG,GET,x/web-interface/view/detail/tag、x/tag/archive/tags,Cookie,-400,
+6.7.1,端点表,图文/opus 详情,GET,https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/detail,Cookie 含 buvid3,-352,
+6.8.1,动态,全部动态流,GET,https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/all,Cookie（[实测] 匿名 -101）,-101,
+6.8.1,动态,动态点赞（新）,POST，JSON body,https://api.bilibili.com/x/dynamic/feed/dyn/thumb?csrf={bili_jct},Cookie + CSRF（URL）,-101、-111、4100001,
+6.8.1,动态,动态点赞（旧）,POST(form),https://api.vc.bilibili.com/dynamic_like/v1/dynamic_like/thumb,Cookie + CSRF,-101、-111、4100001,
+6.8.1,动态,删除动态（旧）,POST(multipart),https://api.vc.bilibili.com/dynamic_svr/v1/dynamic_svr/rm_dynamic,Cookie + CSRF,500404、500406,
+6.8.1,动态,上传动态图片,POST(multipart),https://api.bilibili.com/x/dynamic/feed/draw/upload_bfs,Cookie,4100001、-101,
+6.8.1,动态,发布动态（新）,POST，JSON,https://api.bilibili.com/x/dynamic/feed/create/dyn?csrf={bili_jct},Cookie + CSRF（URL）,-101、4126021（未绑手机）,
+6.8.1,动态,发布纯文本（旧）,POST(multipart),https://api.vc.bilibili.com/dynamic_svr/v1/dynamic_svr/create,Cookie,0,
+6.8.2,历史与稍后再看,历史列表（游标）,GET,https://api.bilibili.com/x/web-interface/history/cursor,Cookie,,
+6.8.2,历史与稍后再看,停用/查询历史,POST/GET,x/v2/history/shadow/set、x/v2/history/shadow,Cookie,,
+6.8.2,历史与稍后再看,稍后再看列表,GET,https://api.bilibili.com/x/v2/history/toview,Cookie,,
+6.8.2,历史与稍后再看,删除/清空稍后再看,POST(form),x/v2/history/toview/del、.../clear,Cookie + CSRF,,
+6.8.3,收藏夹,收藏夹内容,GET,https://api.bilibili.com/x/v3/fav/resource/list,Cookie,,
+6.8.3,收藏夹,收藏夹元数据,GET,https://api.bilibili.com/x/v3/fav/folder/info,Cookie,,
+6.8.3,收藏夹,我的收藏夹,GET,https://api.bilibili.com/x/v3/fav/folder/created/list-all,Cookie,,
+6.9.1,REST 端点（推荐首版使用）,未读私信数,GET,https://api.vc.bilibili.com/session_svr/v1/session_svr/single_unread,Cookie,-101,
+6.9.1,REST 端点（推荐首版使用）,会话列表,GET,https://api.vc.bilibili.com/session_svr/v1/session_svr/get_sessions,Cookie,-101、-400、2,
+6.9.1,REST 端点（推荐首版使用）,消息记录,GET,https://api.vc.bilibili.com/svr_sync/v1/svr_sync/fetch_session_msgs,Cookie,-101、-400、700013、700014,
+6.9.1,REST 端点（推荐首版使用）,发送私信（Web）,POST(form),https://api.vc.bilibili.com/web_im/v1/web_im/send_msg,Cookie + CSRF + WBI（文档标 WBI；w_* 标非必要）,-101、-400、-3、10005、21007、21015、21020、21026、21028、21035、21037、21041、21042、21046、21047、25003、25005、700013、700014,
+6.9.1,REST 端点（推荐首版使用）,未读数/回复我的/通知,GET,x/msgfeed/unread、x/msgfeed/reply、x/im/web/msgfeed/unread,Cookie,-101,
+6.10,直播弹幕与直播信息（入口级）,直播间信息,,https://api.live.bilibili.com/room/v1/Room/get_info?room_id={id},,,
+6.10,直播弹幕与直播信息（入口级）,主播信息,,https://api.live.bilibili.com/live_user/v1/Master/info?uid={uid},,,
+6.10,直播弹幕与直播信息（入口级）,弹幕服务器与 token,GET,https://api.live.bilibili.com/xlive/web-room/v1/index/getDanmuInfo?id={真实房间id},,,
+6.10,直播弹幕与直播信息（入口级）,弹幕 WebSocket,,wss://{host}:{wss_port}/sub,,,
