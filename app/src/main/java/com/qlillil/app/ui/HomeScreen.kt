@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +22,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DynamicFeed
 import androidx.compose.material.icons.rounded.Refresh
@@ -46,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -172,38 +175,21 @@ fun HomeScreen(
         if (nearEnd && feed.isNotEmpty()) loadMore()
     }
 
-    Column(modifier = Modifier.fillMaxSize().background(BgGray)) {
-        Row(
+    val backdrop = rememberGlassBackdrop()
+    Box(modifier = Modifier.fillMaxSize().background(BgGray)) {
+        // SOURCE：内容层，必须与玻璃顶栏互为兄弟
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .background(Color.White)
-                .statusBarsPadding()
-                .padding(start = 16.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("推荐", color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(6.dp))
-            Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(BiliPink))
-            Spacer(Modifier.weight(1f))
-            IconButton(onClick = onOpenDynamic) {
-                Icon(Icons.Rounded.DynamicFeed, contentDescription = "动态", tint = TextMain)
-            }
-            IconButton(onClick = { loadFirst(true) }, enabled = !refreshing && !loading) {
-                Icon(
-                    Icons.Rounded.Refresh,
-                    contentDescription = "刷新",
-                    tint = if (refreshing || loading) TextHint else TextMain
+                .fillMaxSize()
+                .glassSource(backdrop)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFFFBE4EC), Color(0xFFF4F5F8), BgGray)
+                    )
                 )
-            }
-            IconButton(onClick = onOpenSearch) {
-                Icon(Icons.Rounded.Search, contentDescription = "搜索", tint = TextMain)
-            }
-            IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Rounded.Settings, contentDescription = "设置", tint = TextMain)
-            }
-        }
-
-        PullToRefreshBox(
+        ) {
+            Spacer(modifier = Modifier.statusBarsPadding().padding(vertical = 4.dp).height(48.dp))
+            PullToRefreshBox(
             isRefreshing = refreshing,
             onRefresh = { loadFirst(true) },
             modifier = Modifier.fillMaxSize()
@@ -247,5 +233,39 @@ fun HomeScreen(
                 }
             }
         }
+
+        // SURFACE：玻璃顶栏（与内容层兄弟，不与内容互为祖先）
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .height(48.dp)
+                .glassSurface(backdrop, RoundedCornerShape(24.dp), bar = true)
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("推荐", color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(6.dp))
+            Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(BiliPink))
+            Spacer(Modifier.weight(1f))
+            IconButton(onClick = onOpenDynamic) {
+                Icon(Icons.Rounded.DynamicFeed, contentDescription = "动态", tint = TextMain)
+            }
+            IconButton(onClick = { loadFirst(true) }, enabled = !refreshing && !loading) {
+                Icon(
+                    Icons.Rounded.Refresh,
+                    contentDescription = "刷新",
+                    tint = if (refreshing || loading) TextHint else TextMain
+                )
+            }
+            IconButton(onClick = onOpenSearch) {
+                Icon(Icons.Rounded.Search, contentDescription = "搜索", tint = TextMain)
+            }
+            IconButton(onClick = onOpenSettings) {
+                Icon(Icons.Rounded.Settings, contentDescription = "设置", tint = TextMain)
+            }
+        }
     }
+}
 }

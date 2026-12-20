@@ -12,8 +12,8 @@ android {
         applicationId = "com.qlillil.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.7.2"
+        versionCode = 10
+        versionName = "0.8.0"
     }
 
     buildTypes {
@@ -65,6 +65,10 @@ dependencies {
 
     // 扫码登录二维码
     implementation("com.google.zxing:core:3.5.3")
+
+    // 液态玻璃（backdrop 1.0.6 要求 compileSdk 36）
+    implementation("io.github.kyant0:backdrop:1.0.6")
+    implementation("io.github.kyant0:shapes:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
 }

@@ -2,7 +2,7 @@
 
 一个克制、轻快的第三方哔哩哔哩安卓客户端。
 
-[![version](https://img.shields.io/badge/version-0.7.2-FB7299?style=flat-square)](https://github.com/151shi23/Qlillil/releases)
+[![version](https://img.shields.io/badge/version-0.8.0-FB7299?style=flat-square)](https://github.com/151shi23/Qlillil/releases)
 [![platform](https://img.shields.io/badge/platform-Android%2024%2B-3DDC84?style=flat-square)](https://developer.android.com/)
 [![stack](https://img.shields.io/badge/stack-Kotlin%20%7C%20Compose-7B68EE?style=flat-square)](https://developer.android.com/jetpack/compose)
 [![license](https://img.shields.io/badge/license-MIT-61666D?style=flat-square)](LICENSE)
@@ -12,7 +12,7 @@
 ## 为什么是 Qlillil
 
 - **干净**：只有推荐、动态、搜索、播放、互动、设置，没有多余入口。
-- **好看**：粉紫渐变创作者名片、沉浸式播放页、双列封面网格，细节到位。
+- **好看**：全液态玻璃界面——顶栏、搜索栏、胶囊与按钮均带折射与边缘高光；粉紫渐变创作者名片、沉浸式播放页，细节到位。
 - **省流**：本地缓存 + 离线视频缓存，看过的不再重复下载；支持只连 Wi-Fi 时缓存。
 - **顺手**：长按点赞一键三连、评论楼中楼、UP 主页直接关注，互动都在该在的位置。
 - **原生**：Kotlin + Jetpack Compose，无跨平台壳，启动快、动画顺。
@@ -79,6 +79,7 @@ adb install -r app-debug.apk
 | 播放 | Media3 ExoPlayer |
 | 网络 | OkHttp + Kotlin Coroutines |
 | 二维码 | ZXing |
+| 液态玻璃 | Backdrop 1.0.6 + Shapes 1.2.0（遵循 android-liquid-glass 规则） |
 | 构建 | Gradle 8.14.5 / AGP 8.13.2 |
 
 依赖刻意保持精简，没有引入 Retrofit、序列化框架、图片加载库、Room、Navigation 或依赖注入框架。
@@ -99,6 +100,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - [DESIGN.md](DESIGN.md) — 界面布局、交互设计、缓存策略与已知限制
 - [CHANGELOG.md](CHANGELOG.md) — 版本变更记录
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 贡献指南
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — 第三方组件许可声明
 
 ## 已知限制
 
@@ -107,6 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - 评论支持楼中楼展示与回复，不支持删除、举报。
 - 动态仅展示关注动态，图片 / 专栏动态不展示完整内容。
 - 无深色 / 浅色主题切换；播放页固定深色，其余固定浅色。
+- 液态玻璃折射依赖设备支持 RuntimeShader（Android 13+），旧设备自动降级为半透明表面。
 - 视频缓存为单视频手动或首页前 3 个自动预缓存，没有独立的缓存列表页。
 - 尚未做真机回归测试，播放、下载、离线播放、三连、楼中楼需在真机验证。
 

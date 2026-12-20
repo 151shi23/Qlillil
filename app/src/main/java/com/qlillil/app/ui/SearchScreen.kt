@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -176,40 +177,19 @@ fun SearchScreen(
 
     val currentEmpty = if (tab == 0) videos.isEmpty() else users.isEmpty()
 
-    Column(modifier = Modifier.fillMaxSize().background(BgGray)) {
-        Row(
+    val backdrop = rememberGlassBackdrop()
+    Box(modifier = Modifier.fillMaxSize().background(BgGray)) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .background(Color.White)
-                .statusBarsPadding()
-                .padding(horizontal = 4.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxSize()
+                .glassSource(backdrop)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFFFBE4EC), Color(0xFFF4F5F8), BgGray)
+                    )
+                )
         ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回", tint = TextMain)
-            }
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.weight(1f).padding(end = 8.dp),
-                placeholder = { Text("搜索视频 / 用户 / UP主", color = TextHint, fontSize = 14.sp) },
-                singleLine = true,
-                shape = RoundedCornerShape(20.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = BiliPink,
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = Color(0xFFF6F7F8),
-                    unfocusedContainerColor = Color(0xFFF6F7F8)
-                ),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { doSearch(true) }),
-                trailingIcon = {
-                    IconButton(onClick = { doSearch(true) }) {
-                        Icon(Icons.Rounded.Search, contentDescription = "搜索", tint = BiliPink)
-                    }
-                }
-            )
-        }
+        Spacer(modifier = Modifier.statusBarsPadding().padding(vertical = 6.dp).height(52.dp))
 
         Row(modifier = Modifier.fillMaxWidth().background(Color.White)) {
             SearchTab(label = "视频", selected = tab == 0, modifier = Modifier.weight(1f)) { switchTab(0) }
@@ -262,6 +242,44 @@ fun SearchScreen(
                 }
                 item { SearchFooter(loading = loading, end = end, onMore = { doSearch(false) }) }
             }
+        }
+        }
+
+        // SURFACE：玻璃搜索栏
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 6.dp)
+                .height(52.dp)
+                .glassSurface(backdrop, RoundedCornerShape(24.dp), bar = true)
+                .padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回", tint = TextMain)
+            }
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.weight(1f).padding(end = 4.dp),
+                placeholder = { Text("搜索视频 / 用户 / UP主", color = TextHint, fontSize = 14.sp) },
+                singleLine = true,
+                shape = RoundedCornerShape(20.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = BiliPink,
+                    unfocusedBorderColor = Color.Transparent,
+                    focusedContainerColor = Color(0x33FFFFFF),
+                    unfocusedContainerColor = Color(0x33FFFFFF)
+                ),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { doSearch(true) }),
+                trailingIcon = {
+                    IconButton(onClick = { doSearch(true) }) {
+                        Icon(Icons.Rounded.Search, contentDescription = "搜索", tint = BiliPink)
+                    }
+                }
+            )
         }
     }
 }

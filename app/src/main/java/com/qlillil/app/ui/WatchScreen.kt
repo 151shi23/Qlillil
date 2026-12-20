@@ -170,6 +170,7 @@ fun SingleWatchScreen(
                         .size(36.dp)
                         .clip(CircleShape)
                         .background(Color(0x4D000000))
+                        .glassChip(true, CircleShape)
                         .clickable(onClick = onBack),
                     contentAlignment = Alignment.Center
                 ) {
@@ -953,6 +954,7 @@ internal fun WatchPage(
                         .size(36.dp)
                         .clip(CircleShape)
                         .background(Color(0x4D000000))
+                        .glassChip(true, CircleShape)
                         .clickable { showCacheMenu = true },
                     contentAlignment = Alignment.Center
                 ) {
@@ -1104,10 +1106,12 @@ private fun ActionIcon(
 
 @Composable
 private fun MetaChip(text: String, active: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(shape)
             .background(if (active) BiliPink.copy(alpha = 0.9f) else Color(0x66000000))
+            .glassChip(true, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
